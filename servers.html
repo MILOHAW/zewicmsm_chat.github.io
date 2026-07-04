@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-servers">
+    <section class="panel">
+      <h2>Your Servers</h2>
+      <a class="button" href="{{ url_for('create_server_view') }}">Create Server</a>
+      {% if servers %}
+        <ul class="list">
+          {% for server in servers %}
+            <li>
+              <div>
+                <strong>{{ server.name }}</strong>
+                <span>Owner: {{ server.owner_name }}</span>
+              </div>
+              <a class="button" href="{{ url_for('view_server', server_id=server.id) }}">Open</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No servers yet. Create one to invite friends.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-home">
+    <section class="panel">
+      <h2>Friends</h2>
+      {% if friends %}
+        <ul class="list">
+          {% for friend in friends %}
+            <li>
+              <span>{{ friend.username }}</span>
+              <div class="actions">
+                <a class="button" href="{{ url_for('chat', user_id=friend.id) }}">Chat</a>
+                <a class="button" href="{{ url_for('call', user_id=friend.id) }}">Call</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No friends yet. Find users to add.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Friend Requests</h2>
+      {% if requests %}
+        <ul class="list">
+          {% for request in requests %}
+            <li>
+              <span>{{ request.from_username }}</span>
+              <div class="actions">
+                <a class="button" href="{{ url_for('respond_request', request_id=request.id, action='accept') }}">Accept</a>
+                <a class="button secondary" href="{{ url_for('respond_request', request_id=request.id, action='reject') }}">Reject</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No pending friend requests.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Servers</h2>
+      {% if servers %}
+        <ul class="list">
+          {% for server in servers %}
+            <li>
+              <div>
+                <strong>{{ server.name }}</strong>
+                <span>Owner: {{ server.owner_name }}</span>
+              </div>
+              <a class="button" href="{{ url_for('view_server', server_id=server.id) }}">Open</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No servers yet. Create one to invite friends.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

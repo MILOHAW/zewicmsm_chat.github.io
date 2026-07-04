@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card auth-card">
+    <h2>Edit Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+      <label>Display name</label>
+      <input type="text" name="display_name" value="{{ profile_user.display_name }}" />
+      <label>Profile picture</label>
+      <input type="file" name="profile_picture" accept="image/*" />
+      <label>Banner picture</label>
+      <input type="file" name="banner_picture" accept="image/*" />
+      <button type="submit">Save profile</button>
+    </form>
+  </div>
+{% endblock %}

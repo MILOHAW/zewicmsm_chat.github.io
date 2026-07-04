@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-requests">
+    <section class="panel">
+      <h2>Incoming Friend Requests</h2>
+      {% if requests %}
+        <ul class="list">
+          {% for request in requests %}
+            <li>
+              <span>{{ request.from_username }}</span>
+              <div class="actions">
+                <a class="button" href="{{ url_for('respond_request', request_id=request.id, action='accept') }}">Accept</a>
+                <a class="button secondary" href="{{ url_for('respond_request', request_id=request.id, action='reject') }}">Reject</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No pending friend requests.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-users">
+    <section class="panel">
+      <h2>All Users</h2>
+      {% if users %}
+        <ul class="list">
+          {% for user in users %}
+            <li>
+              <div>
+                <strong>{{ user.username }}</strong>
+                <a class="link-small" href="{{ url_for('profile', user_id=user.id) }}">View profile</a>
+              </div>
+              <div class="actions">
+                <a class="button" href="{{ url_for('add_friend', user_id=user.id) }}">Add Friend</a>
+                {% if admin %}
+                  <a class="button secondary" href="{{ url_for('ban_user', user_id=user.id) }}">Ban</a>
+                  <a class="button secondary" href="{{ url_for('delete_user', user_id=user.id) }}">Delete</a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No other users found.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

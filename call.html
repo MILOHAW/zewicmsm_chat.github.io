@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-call">
+    <section class="panel call-panel">
+      <h2>Calling {{ recipient.username }}</h2>
+      <p>This is a demo call screen. In a real app, WebRTC would connect both users.</p>
+      <div class="call-box">
+        <div class="call-status">Calling...</div>
+        <div class="call-actions">
+          <a class="button secondary" href="{{ url_for('index') }}">End Call</a>
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="server-page">
+    <div class="server-banner" style="background-image: url('{{ url_for('static', filename='uploads/' ~ server.banner_filename) if server.banner_filename else '' }}')">
+      <div class="server-header">
+        <h2>{{ server.name }}</h2>
+        <p>Owned by {{ server.owner_name }}</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="server-meta">
+        <div>{{ member_count }} members</div>
+        {% if not is_member %}
+          <a class="button" href="{{ url_for('join_server', server_id=server.id) }}">Join Server</a>
+        {% else %}
+          {% if server.owner_id != current_user.id %}
+            <a class="button secondary" href="{{ url_for('leave_server', server_id=server.id) }}">Leave Server</a>
+          {% endif %}
+        {% endif %}
+      </div>
+      <h3>Members</h3>
+      <ul class="list">
+        {% for member in members %}
+          <li>{{ member.username }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel chat-panel">
+      <h3>General Chat</h3>
+      {% if not is_member %}
+        <p class="info">Join the server to participate in the general chat.</p>
+      {% else %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message {% if message.sender_id == current_user.id %}outgoing{% else %}incoming{% endif %}">
+              <div class="meta">
+                <strong>{{ message.sender_name }}</strong>
+                <span>{{ message.created_at }}</span>
+              </div>
+              {% if message.body %}
+                <div class="text">{{ message.body }}</div>
+              {% endif %}
+              {% if message.media_filename %}
+                {% if message.media_type == 'image' %}
+                  <img src="{{ url_for('static', filename='uploads/' ~ message.media_filename) }}" alt="Image" />
+                {% else %}
+                  <video controls>
+                    <source src="{{ url_for('static', filename='uploads/' ~ message.media_filename) }}" />
+                  </video>
+                {% endif %}
+              {% endif %}
+            </div>
+          {% else %}
+            <p class="info">No messages yet. Say hello!</p>
+          {% endfor %}
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="chat-form">
+          <textarea name="body" placeholder="Write a message..."></textarea>
+          <label class="file-upload">
+            Attach file
+            <input type="file" name="media" accept="image/*,video/*" />
+          </label>
+          <button type="submit">Send</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
